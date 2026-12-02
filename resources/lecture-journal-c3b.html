@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{ISSUE_TITLE}} — 课堂讲录志</title>
+<style>
+/*
+ * Adaptive C3-B Architectural-Rail Editorial Journal Template
+ * - Palette tokens in :root MUST be tuned to harmonize with the user-selected Cover artwork.
+ * - Never wrap multi-paragraph prose in break-inside: avoid (eliminates 20%+ bottom page voids).
+ * - Never use ASCII <pre> boxes for chalkboards/slides; embed high-precision visual plates or SVGs.
+ */
+@font-face { font-family: SerifSC; src: url('file:///C:/Windows/Fonts/NotoSerifSC-VF.ttf'); font-weight: 100 900; }
+@font-face { font-family: SansSC; src: url('file:///C:/Windows/Fonts/NotoSansSC-VF.ttf'); font-weight: 100 900; }
+@font-face { font-family: Fang; src: url('file:///C:/Windows/Fonts/simfang.ttf'); }
+@font-face { font-family: Bahnschrift; src: url('file:///C:/Windows/Fonts/bahnschrift.ttf'); font-weight: 300 800; }
+@font-face { font-family: GeorgiaBook; src: url('file:///C:/Windows/Fonts/georgia.ttf'); font-weight: 400 700; }
+
+:root {
+  /* Adapt these palette tokens directly from the chosen Cover artwork */
+  --brand: #1C352B;
+  --brand-mid: #2A5144;
+  --accent: #B8251C;
+  --paper: #F7F6F1;
+  --paper-soft: #EDF2EC;
+  --ink: #151917;
+  --line: #CBD4CC;
+  --muted: #45584E;
+  --sans: SansSC, sans-serif;
+  --serif: SerifSC, serif;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 18.5mm 24mm 18.5mm 18mm;
+  background: var(--paper);
+  @top-left {
+    content: "{{RUNNING_HEADER_LEFT}}";
+    font: 7.2pt SansSC, sans-serif;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    border-bottom: 0.7pt solid var(--brand);
+    padding-bottom: 2.5pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "{{RUNNING_HEADER_RIGHT}}";
+    font: 7.2pt SansSC, sans-serif;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    border-bottom: 0.7pt solid var(--brand);
+    padding-bottom: 2.5pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "{{RUNNING_FOOTER_LEFT}}";
+    font: 6.7pt SansSC, sans-serif;
+    color: var(--muted);
+    border-top: 0.6pt solid var(--line);
+    padding-top: 3pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: "P. " counter(page, decimal-leading-zero) " / " counter(pages, decimal-leading-zero);
+    font: 7.8pt Bahnschrift, SansSC, sans-serif;
+    font-weight: 800;
+    color: var(--brand);
+    border-top: 0.6pt solid var(--line);
+    padding-top: 3pt;
+    vertical-align: top;
+  }
+}
+
+@page cover {
+  size: A4 portrait;
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ==================== PAGE 1: FULL-BLEED COVER ==================== */
+.cover {
+  page: cover;
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: var(--brand);
+  break-after: page;
+}
+.cover-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 24, 19, 0.78) 0%,
+    rgba(12, 24, 19, 0.25) 38%,
+    rgba(12, 24, 19, 0.14) 58%,
+    rgba(12, 24, 19, 0.90) 84%,
+    rgba(10, 20, 16, 0.96) 100%
+  );
+}
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 17mm 16mm 15mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--paper);
+}
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2.4pt solid var(--paper);
+  border-bottom: 0.7pt solid rgba(247, 246, 241, 0.35);
+  padding: 2.6mm 0;
+  font: 8.2pt var(--sans);
+  letter-spacing: 0.08em;
+}
+.cover-badge {
+  background: var(--accent);
+  color: #FFFFFF;
+  padding: 1.1mm 3.2mm;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.cover-hero { margin-top: 8mm; max-width: 148mm; }
+.cover-kicker {
+  font: 9.5pt var(--sans);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #E7DFD1;
+  margin-bottom: 3.5mm;
+}
+.cover-hero h1 {
+  font: 39pt/1.12 var(--sans);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+.cover-sub {
+  margin-top: 4.5mm;
+  padding-left: 4mm;
+  border-left: 3pt solid var(--accent);
+  font: 12pt/1.55 var(--serif);
+  color: #EEF1EC;
+}
+.cover-bottom {
+  border-top: 1.4pt solid rgba(247, 246, 241, 0.45);
+  padding-top: 4mm;
+}
+.cover-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5mm;
+  margin-bottom: 4mm;
+}
+.cover-col {
+  border-left: 1.6pt solid var(--accent);
+  padding-left: 3mm;
+}
+.cover-col h4 { font: 8.8pt/1.35 var(--sans); font-weight: 800; color: #FFFFFF; margin-bottom: 1.2mm; }
+.cover-col p { font: 7.7pt/1.5 var(--sans); color: #D5DDD6; }
+.cover-meta {
+  display: flex;
+  justify-content: space-between;
+  border-top: 0.6pt solid rgba(247, 246, 241, 0.25);
+  padding-top: 2.4mm;
+  font: 7.4pt Bahnschrift, var(--sans);
+  color: #C7D1C9;
+  letter-spacing: 0.05em;
+}
+
+/* ==================== PAGE 2: FOREWORD, TOC & VISUAL OVERVIEW ==================== */
+.frontmatter { break-after: page; }
+.fm-head-grid {
+  display: grid;
+  grid-template-columns: 26mm 1fr;
+  border-top: 2.6pt solid var(--brand);
+  border-bottom: 0.7pt solid var(--brand);
+  padding: 2.8mm 0 3mm;
+  margin-bottom: 4mm;
+}
+.fm-badge {
+  grid-column: 1;
+  align-self: start;
+  width: 15mm;
+  height: 10.5mm;
+  background: var(--brand);
+  color: var(--paper);
+  font: 8.2pt var(--sans);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.8mm;
+  border-left: 2.8pt solid var(--accent);
+}
+.fm-head { grid-column: 2; }
+.fm-kicker { font: 7.2pt Bahnschrift, var(--sans); font-weight: 700; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 1mm; }
+.fm-head h2 { font-size: 19pt; font-weight: 820; color: var(--brand); line-height: 1.2; }
+
+.fw-wrap { padding-left: 26mm; margin-bottom: 4.5mm; }
+.fw-p { font-size: 9.4pt; line-height: 1.74; text-align: justify; text-justify: inter-ideograph; margin-bottom: 2.2mm; }
+.fw-p:last-child { margin-bottom: 0; }
+
+.toc-section { margin-bottom: 4.5mm; }
+.toc-bar {
+  background: var(--brand);
+  color: var(--paper);
+  border-left: 3pt solid var(--accent);
+  padding: 1.6mm 3.2mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 7.9pt var(--sans);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.toc-bar span:last-child { font-size: 6.9pt; opacity: 0.8; font-weight: 500; }
+table.toc-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  border: 0.6pt solid #BAC6BC;
+  border-top: none;
+}
+table.toc-table tr { border-bottom: 0.5pt solid #DCE3DC; }
+table.toc-table tr:last-child { border-bottom: none; }
+table.toc-table tr.toc-fig { background: #F4F7F3; }
+table.toc-table td { padding: 1.85mm 3mm; vertical-align: middle; }
+td.toc-k { width: 24mm; font: 7.3pt Bahnschrift, var(--sans); font-weight: 800; color: var(--brand); white-space: nowrap; }
+tr.toc-fig td.toc-k { color: var(--accent); }
+td.toc-t { font: 8.8pt/1.4 var(--sans); color: var(--ink); }
+td.toc-t strong { font-weight: 760; display: block; }
+.toc-sub { display: block; font-size: 7pt; color: var(--muted); margin-top: 0.3mm; }
+td.toc-p { width: 16mm; text-align: right; font: 8.4pt Bahnschrift, sans-serif; font-weight: 800; color: var(--brand); white-space: nowrap; }
+tr.toc-fig td.toc-p { color: var(--accent); }
+
+/* Visual Overview Card (High-precision generated chalkboard / visual map — never ASCII <pre>) */
+.roadmap-card { border: 0.75pt solid #A8B8AC; background: #FFFFFF; break-inside: avoid; }
+.roadmap-bar {
+  background: var(--brand);
+  color: var(--paper);
+  border-left: 3pt solid var(--accent);
+  padding: 1.5mm 3.2mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 7.8pt var(--sans);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.roadmap-bar span:last-child { font-size: 6.9pt; opacity: 0.8; font-weight: 500; }
+.roadmap-body { padding: 2.5mm 3mm 2.2mm; }
+.roadmap-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.6pt solid var(--brand);
+  border-left: 2.8pt solid var(--accent);
+}
+.roadmap-cap {
+  margin-top: 1.8mm;
+  font: 7.3pt/1.52 var(--sans);
+  color: var(--muted);
+}
+.roadmap-cap strong { color: var(--brand); }
+
+/* ==================== C3-B V3 AIRY ARCHITECTURAL-RAIL FLOWING BODY ==================== */
+/* 210mm - (18mm + 24mm) = 168mm; 28mm left rail => 140mm body column (~36-38 CJK chars @ 10pt). */
+.essay-unit {
+  padding-left: 28mm;
+  font-size: 10pt;
+  line-height: 1.86;
+  margin-top: 7.5mm;
+}
+.essay-unit.first-essay { margin-top: 0; }
+
+/* Optional Chapter Ornament Frieze Banner (harmonized with chosen Cover) */
+.frieze-banner {
+  margin-left: -28mm;
+  margin-bottom: 3.4mm;
+  border-top: 1.2pt solid var(--brand);
+  border-bottom: 1.2pt solid var(--brand);
+  overflow: hidden;
+  background: var(--brand);
+  break-inside: avoid;
+  break-after: avoid;
+}
+.frieze-banner img {
+  display: block;
+  width: 100%;
+  height: 36mm;
+  object-fit: cover;
+  object-position: center;
+}
+
+.mast {
+  margin-left: -28mm;
+  display: grid;
+  grid-template-columns: 28mm 1fr;
+  border-top: 2.5pt solid var(--brand);
+  border-bottom: 0.6pt solid var(--brand);
+  padding: 3mm 0 3.2mm;
+  margin-bottom: 4.8mm;
+  break-inside: avoid;
+  break-after: avoid;
+}
+.mast-badge {
+  grid-column: 1;
+  align-self: start;
+  width: 13mm;
+  height: 13mm;
+  background: var(--brand);
+  color: var(--paper);
+  font: 12.5pt Bahnschrift, sans-serif;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.6mm;
+  border-left: 2.8pt solid var(--accent);
+}
+.mast-body { grid-column: 2; }
+.mast-kicker { font: 7.4pt Bahnschrift, var(--sans); font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 1.1mm; }
+.mast h2 { font-size: 13.1pt; font-weight: 840; color: var(--brand); line-height: 1.28; }
+
+/* Concise editor lead-in separating editorial framing from speaker's voice */
+.ed-lead {
+  position: relative;
+  break-inside: avoid;
+  background: var(--paper-soft);
+  border-left: 2.4pt solid var(--brand);
+  padding: 2.4mm 3.8mm;
+  margin: 0 0 4.5mm;
+  font: 8.6pt/1.68 var(--sans);
+  color: var(--ink);
+}
+.ed-lead-rail {
+  position: absolute;
+  left: -28mm;
+  top: 2.4mm;
+  width: 22mm;
+  font: 7.2pt var(--sans);
+  font-weight: 800;
+  color: var(--brand);
+  letter-spacing: 0.06em;
+}
+
+.sec-h3 {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+  color: var(--brand);
+  font-size: 11.6pt;
+  font-weight: 820;
+  line-height: 1.38;
+  padding-top: 2.2mm;
+  border-top: 0.65pt solid var(--line);
+  margin: 7.2mm 0 3.4mm;
+  break-after: avoid;
+}
+.sec-idx {
+  position: absolute;
+  left: -28mm;
+  width: 21mm;
+  border-top: 1pt solid var(--accent);
+  padding-top: 1.3mm;
+  font: 8pt Bahnschrift, sans-serif;
+  font-weight: 800;
+  color: var(--accent);
+}
+.sec-ts { font: 7.4pt Bahnschrift, var(--sans); font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+/* Continuous flowing short prose — never wrap multiple paragraphs in break-inside: avoid */
+p.prose {
+  text-align: justify;
+  text-justify: inter-ideograph;
+  margin-bottom: 3.6mm;
+  letter-spacing: 0.01em;
+  orphans: 3;
+  widows: 3;
+  line-break: strict;
+}
+p.prose i,
+p.prose code {
+  font: italic 9.8pt GeorgiaBook, Georgia, serif;
+  color: #20392F;
+  background: none;
+  padding: 0 0.8pt;
+}
+p.prose strong,
+.talk-points strong {
+  font-weight: 760;
+  color: var(--brand);
+}
+
+/* Structured First-Person Spoken Points (exposes 1/2/3 hierarchy while keeping exact speaker words) */
+.talk-points {
+  list-style: none;
+  padding: 0;
+  margin: 1mm 0 4.2mm;
+}
+.talk-points li {
+  position: relative;
+  padding: 1.6mm 0 1.6mm 4.2mm;
+  margin-bottom: 2.2mm;
+  border-left: 1.8pt solid #9AB0A2;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+.talk-points li:last-child { margin-bottom: 0; }
+.talk-points .pt-tag {
+  display: inline-block;
+  font: 8.2pt var(--sans);
+  font-weight: 800;
+  color: var(--paper);
+  background: var(--brand);
+  padding: 0.5pt 4.5pt 0.8pt;
+  margin-right: 2mm;
+  vertical-align: 0.6pt;
+  letter-spacing: 0.03em;
+}
+.talk-points .pt-tag.alt { background: var(--accent); }
+
+/* Pull-quote with clickable timestamp on left rail */
+.pullquote {
+  position: relative;
+  break-inside: avoid;
+  border-left: 3pt solid var(--accent);
+  background: #FBF5F3;
+  padding: 2.6mm 4mm 2.6mm 4.4mm;
+  margin: 4.8mm 0 5.2mm;
+  font: 10.8pt/1.64 Fang, var(--serif);
+  color: #191E1C;
+}
+.pq-rail {
+  position: absolute;
+  left: -28mm;
+  top: 2.4mm;
+  width: 23mm;
+  font: 7.2pt/1.45 var(--sans);
+  font-weight: 800;
+  color: var(--accent);
+}
+.pq-rail a {
+  display: block;
+  margin-top: 0.5mm;
+  font: 6.9pt Bahnschrift, var(--sans);
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 0.5pt dotted var(--muted);
+  width: fit-content;
+}
+
+/* Chalkboard / slide cue strip */
+.board-script {
+  position: relative;
+  break-inside: avoid;
+  background: var(--brand);
+  color: var(--paper);
+  border-left: 3pt solid var(--accent);
+  padding: 2.2mm 3.8mm;
+  margin: 4.5mm 0 4.8mm;
+  font: 9pt/1.55 var(--sans);
+}
+.board-script code,
+.board-script i { font: italic 10pt GeorgiaBook, Georgia, serif; color: #FFFFFF; padding: 0 1.2pt; }
+.board-rail {
+  position: absolute;
+  left: -28mm;
+  top: 2.1mm;
+  width: 22mm;
+  font: 7.4pt var(--sans);
+  font-weight: 750;
+  color: var(--muted);
+}
+
+/* High-precision Chalkboard / Visual Plate */
+.board-plate {
+  position: relative;
+  break-inside: avoid;
+  margin: 5mm 0 5.4mm;
+  border: 0.7pt solid #A8B8AC;
+  background: #FFFFFF;
+}
+.board-plate-rail {
+  position: absolute;
+  left: -28mm;
+  top: 0;
+  width: 22mm;
+  border-top: 1.2pt solid var(--brand);
+  padding-top: 1mm;
+  font: 7.2pt/1.38 var(--sans);
+  font-weight: 800;
+  color: var(--brand);
+}
+.board-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-left: 3pt solid var(--accent);
+}
+.board-plate figcaption {
+  padding: 1.8mm 3.6mm;
+  font: 7.8pt/1.5 var(--sans);
+  color: var(--muted);
+  border-top: 0.5pt solid #DDE4DD;
+  background: #FAFBF9;
+}
+
+/* V3 Wide Single-Column Readable Archive Cards (思想史脉络 / 时代背景 / 概念考辨) */
+.archive-group {
+  margin: 5.8mm 0 6.4mm;
+}
+.archive-card {
+  position: relative;
+  break-inside: avoid;
+  background: var(--paper-soft);
+  border-top: 1.4pt solid var(--brand);
+  border-bottom: 0.7pt solid #AEBEB1;
+  padding: 3.6mm 4.6mm 3.4mm;
+  margin-bottom: 3.4mm;
+}
+.archive-card:last-child { margin-bottom: 0; }
+.archive-rail {
+  position: absolute;
+  left: -28mm;
+  top: 3.6mm;
+  width: 22mm;
+  font: 7.2pt/1.4 var(--sans);
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.archive-rail .ar-no {
+  display: block;
+  font: 9.2pt Bahnschrift, sans-serif;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 0.5mm;
+}
+.archive-card h4 {
+  font: 9.2pt/1.4 var(--sans);
+  font-weight: 820;
+  color: var(--brand);
+  margin-bottom: 2mm;
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+}
+.archive-card h4 .tag {
+  font-size: 7.3pt;
+  font-weight: 750;
+  color: var(--brand-mid);
+  background: #DCE8DE;
+  padding: 0.8pt 4.5pt;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.archive-card p.note-body {
+  font: 8.8pt/1.72 var(--sans);
+  color: #1B2F27;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  margin-bottom: 1.8mm;
+}
+.archive-card p.note-body:last-child { margin-bottom: 0; }
+.archive-card p.note-body strong { color: var(--brand); font-weight: 760; }
+.archive-card .note-ref {
+  font: 7.7pt/1.5 var(--sans);
+  color: var(--muted);
+  border-top: 0.5pt dashed #BAC9BC;
+  padding-top: 1.5mm;
+  margin-top: 1.8mm;
+}
+.archive-card .note-ref a { color: var(--brand-mid); border-bottom: 0.6pt dotted #5B786B; }
+
+/* Inline C3-B Mechanism Diagram (Slim themed header + crisp white drafting area) */
+.fig-c3b {
+  break-inside: avoid;
+  margin: 3.4mm 0 3.8mm;
+  border: 0.75pt solid #A8B8AC;
+  background: #FFFFFF;
+}
+.fig-c3b-bar {
+  background: var(--brand);
+  color: var(--paper);
+  border-left: 3pt solid var(--accent);
+  padding: 1.5mm 3.2mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 7.8pt var(--sans);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.fig-c3b-bar span:last-child { font-size: 6.8pt; opacity: 0.8; font-weight: 500; }
+.fig-c3b svg { display: block; width: 100%; height: auto; }
+.fig-c3b figcaption {
+  padding: 1.5mm 3.2mm 1.7mm;
+  font: 7.2pt/1.45 var(--sans);
+  color: var(--muted);
+  border-top: 0.5pt solid #DCE3DC;
+  background: #FAFBF9;
+}
+
+/* ==================== APPENDIX: CONCEPT INDEX & COLOPHON ==================== */
+.appendix { margin-top: 5mm; break-inside: avoid; }
+.app-bar {
+  background: var(--brand);
+  color: var(--paper);
+  border-left: 3pt solid var(--accent);
+  padding: 1.8mm 3.2mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 8.2pt var(--sans);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.app-bar span:last-child { font-size: 7pt; opacity: 0.8; font-weight: 500; }
+table.idx-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  border: 0.6pt solid #B8C4BA;
+  border-top: none;
+  margin-bottom: 4mm;
+  font: 8pt/1.45 var(--sans);
+}
+table.idx-table th {
+  text-align: left;
+  background: #EEF3EE;
+  color: var(--brand);
+  font-weight: 800;
+  padding: 1.8mm 2.8mm;
+  border-bottom: 0.8pt solid var(--brand);
+}
+table.idx-table td {
+  padding: 1.8mm 2.8mm;
+  border-bottom: 0.5pt solid #DCE3DC;
+  vertical-align: top;
+}
+td.idx-term { width: 38mm; color: var(--brand); }
+td.idx-ref { width: 48mm; font-weight: 700; color: var(--accent); }
+td.idx-ref a { border-bottom: 0.5pt dotted var(--accent); }
+
+.colophon {
+  border-top: 1.4pt solid var(--brand);
+  border-bottom: 0.7pt solid var(--brand);
+  background: var(--paper-soft);
+  padding: 3mm 3.5mm;
+}
+.colophon h3 {
+  font: 8.4pt var(--sans);
+  font-weight: 800;
+  color: var(--brand);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.6mm;
+}
+.colophon ul { list-style: disc; padding-left: 4.5mm; font: 7.7pt/1.62 var(--sans); color: #24332C; }
+.colophon li { margin-bottom: 1.2mm; text-align: justify; }
+.colophon li:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+  <!-- Assemble via episode builder script: Cover -> Frontmatter (Foreword + TOC + Visual Overview) -> Flowing Essay Units -> Appendix -->
+</body>
+</html>

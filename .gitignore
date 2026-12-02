@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+/work/
+/outputs/
+/preview_pages/
+/frames/
+/audio-cpp/
+/models/
+transcript_*.txt
+*.m4s
+*.mp4
+*.wav
+*.pdf
