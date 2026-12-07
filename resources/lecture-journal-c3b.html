@@ -10,11 +10,15 @@
  * - Never wrap multi-paragraph prose in break-inside: avoid (eliminates 20%+ bottom page voids).
  * - Never use ASCII <pre> boxes for chalkboards/slides; embed high-precision visual plates or SVGs.
  */
-@font-face { font-family: SerifSC; src: url('file:///C:/Windows/Fonts/NotoSerifSC-VF.ttf'); font-weight: 100 900; }
-@font-face { font-family: SansSC; src: url('file:///C:/Windows/Fonts/NotoSansSC-VF.ttf'); font-weight: 100 900; }
+@font-face { font-family: SerifSC; src: url('fonts/NotoSerifSC-Regular.ttf'); font-weight: 400; font-style: normal; }
+@font-face { font-family: SerifSC; src: url('fonts/NotoSerifSC-Bold.ttf'); font-weight: 700; font-style: normal; }
+@font-face { font-family: SerifSC; src: url('fonts/NotoSerifSC-ExtraBold.ttf'); font-weight: 800; font-style: normal; }
+@font-face { font-family: SansSC; src: url('fonts/NotoSansSC-Regular.ttf'); font-weight: 400; font-style: normal; }
+@font-face { font-family: SansSC; src: url('fonts/NotoSansSC-Bold.ttf'); font-weight: 700; font-style: normal; }
 @font-face { font-family: Fang; src: url('file:///C:/Windows/Fonts/simfang.ttf'); }
-@font-face { font-family: Bahnschrift; src: url('file:///C:/Windows/Fonts/bahnschrift.ttf'); font-weight: 300 800; }
-@font-face { font-family: GeorgiaBook; src: url('file:///C:/Windows/Fonts/georgia.ttf'); font-weight: 400 700; }
+@font-face { font-family: Bahnschrift; src: url('fonts/Bahnschrift-Regular.ttf'); font-weight: 400; font-style: normal; }
+@font-face { font-family: Bahnschrift; src: url('fonts/Bahnschrift-Bold.ttf'); font-weight: 700; font-style: normal; }
+@font-face { font-family: GeorgiaBook; src: url('file:///C:/Windows/Fonts/georgia.ttf'); font-weight: 400; }
 
 :root {
   /* Adapt these palette tokens directly from the chosen Cover artwork */
@@ -65,7 +69,7 @@
   @bottom-right {
     content: "P. " counter(page, decimal-leading-zero) " / " counter(pages, decimal-leading-zero);
     font: 7.8pt Bahnschrift, SansSC, sans-serif;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--brand);
     border-top: 0.6pt solid var(--line);
     padding-top: 3pt;
@@ -145,7 +149,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--accent);
   color: #FFFFFF;
   padding: 1.1mm 3.2mm;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
 }
 .cover-hero { margin-top: 8mm; max-width: 148mm; }
@@ -158,7 +162,7 @@ a { color: inherit; text-decoration: none; }
 }
 .cover-hero h1 {
   font: 39pt/1.12 var(--sans);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.02em;
   color: #FFFFFF;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
@@ -184,7 +188,7 @@ a { color: inherit; text-decoration: none; }
   border-left: 1.6pt solid var(--accent);
   padding-left: 3mm;
 }
-.cover-col h4 { font: 8.8pt/1.35 var(--sans); font-weight: 800; color: #FFFFFF; margin-bottom: 1.2mm; }
+.cover-col h4 { font: 8.8pt/1.35 var(--sans); font-weight: 700; color: #FFFFFF; margin-bottom: 1.2mm; }
 .cover-col p { font: 7.7pt/1.5 var(--sans); color: #D5DDD6; }
 .cover-meta {
   display: flex;
@@ -214,7 +218,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--brand);
   color: var(--paper);
   font: 8.2pt var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   display: flex;
   align-items: center;
@@ -224,7 +228,7 @@ a { color: inherit; text-decoration: none; }
 }
 .fm-head { grid-column: 2; }
 .fm-kicker { font: 7.2pt Bahnschrift, var(--sans); font-weight: 700; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 1mm; }
-.fm-head h2 { font-size: 19pt; font-weight: 820; color: var(--brand); line-height: 1.2; }
+.fm-head h2 { font-size: 19pt; font-weight: 800; color: var(--brand); line-height: 1.2; }
 
 .fw-wrap { padding-left: 26mm; margin-bottom: 4.5mm; }
 .fw-p { font-size: 9.4pt; line-height: 1.74; text-align: justify; text-justify: inter-ideograph; margin-bottom: 2.2mm; }
@@ -240,10 +244,10 @@ a { color: inherit; text-decoration: none; }
   justify-content: space-between;
   align-items: baseline;
   font: 7.9pt var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
 }
-.toc-bar span:last-child { font-size: 6.9pt; opacity: 0.8; font-weight: 500; }
+.toc-bar span:last-child { font-size: 6.9pt; opacity: 0.8; font-weight: 400; }
 table.toc-table {
   width: 100%;
   border-collapse: collapse;
@@ -255,12 +259,12 @@ table.toc-table tr { border-bottom: 0.5pt solid #DCE3DC; }
 table.toc-table tr:last-child { border-bottom: none; }
 table.toc-table tr.toc-fig { background: #F4F7F3; }
 table.toc-table td { padding: 1.85mm 3mm; vertical-align: middle; }
-td.toc-k { width: 24mm; font: 7.3pt Bahnschrift, var(--sans); font-weight: 800; color: var(--brand); white-space: nowrap; }
+td.toc-k { width: 24mm; font: 7.3pt Bahnschrift, var(--sans); font-weight: 700; color: var(--brand); white-space: nowrap; }
 tr.toc-fig td.toc-k { color: var(--accent); }
 td.toc-t { font: 8.8pt/1.4 var(--sans); color: var(--ink); }
-td.toc-t strong { font-weight: 760; display: block; }
+td.toc-t strong { font-weight: 700; display: block; }
 .toc-sub { display: block; font-size: 7pt; color: var(--muted); margin-top: 0.3mm; }
-td.toc-p { width: 16mm; text-align: right; font: 8.4pt Bahnschrift, sans-serif; font-weight: 800; color: var(--brand); white-space: nowrap; }
+td.toc-p { width: 16mm; text-align: right; font: 8.4pt Bahnschrift, sans-serif; font-weight: 700; color: var(--brand); white-space: nowrap; }
 tr.toc-fig td.toc-p { color: var(--accent); }
 
 /* Visual Overview Card (High-precision generated chalkboard / visual map — never ASCII <pre>) */
@@ -274,10 +278,10 @@ tr.toc-fig td.toc-p { color: var(--accent); }
   justify-content: space-between;
   align-items: baseline;
   font: 7.8pt var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
 }
-.roadmap-bar span:last-child { font-size: 6.9pt; opacity: 0.8; font-weight: 500; }
+.roadmap-bar span:last-child { font-size: 6.9pt; opacity: 0.8; font-weight: 400; }
 .roadmap-body { padding: 2.5mm 3mm 2.2mm; }
 .roadmap-img {
   display: block;
@@ -341,7 +345,7 @@ tr.toc-fig td.toc-p { color: var(--accent); }
   background: var(--brand);
   color: var(--paper);
   font: 12.5pt Bahnschrift, sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -350,7 +354,7 @@ tr.toc-fig td.toc-p { color: var(--accent); }
 }
 .mast-body { grid-column: 2; }
 .mast-kicker { font: 7.4pt Bahnschrift, var(--sans); font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 1.1mm; }
-.mast h2 { font-size: 13.1pt; font-weight: 840; color: var(--brand); line-height: 1.28; }
+.mast h2 { font-size: 13.1pt; font-weight: 800; color: var(--brand); line-height: 1.28; }
 
 /* Concise editor lead-in separating editorial framing from speaker's voice */
 .ed-lead {
@@ -369,7 +373,7 @@ tr.toc-fig td.toc-p { color: var(--accent); }
   top: 2.4mm;
   width: 22mm;
   font: 7.2pt var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand);
   letter-spacing: 0.06em;
 }
@@ -382,7 +386,7 @@ tr.toc-fig td.toc-p { color: var(--accent); }
   gap: 3mm;
   color: var(--brand);
   font-size: 11.6pt;
-  font-weight: 820;
+  font-weight: 800;
   line-height: 1.38;
   padding-top: 2.2mm;
   border-top: 0.65pt solid var(--line);
@@ -396,10 +400,10 @@ tr.toc-fig td.toc-p { color: var(--accent); }
   border-top: 1pt solid var(--accent);
   padding-top: 1.3mm;
   font: 8pt Bahnschrift, sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--accent);
 }
-.sec-ts { font: 7.4pt Bahnschrift, var(--sans); font-weight: 600; color: var(--muted); white-space: nowrap; }
+.sec-ts { font: 7.4pt Bahnschrift, var(--sans); font-weight: 700; color: var(--muted); white-space: nowrap; }
 
 /* Continuous flowing short prose — never wrap multiple paragraphs in break-inside: avoid */
 p.prose {
@@ -420,7 +424,7 @@ p.prose code {
 }
 p.prose strong,
 .talk-points strong {
-  font-weight: 760;
+  font-weight: 700;
   color: var(--brand);
 }
 
@@ -442,7 +446,7 @@ p.prose strong,
 .talk-points .pt-tag {
   display: inline-block;
   font: 8.2pt var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--paper);
   background: var(--brand);
   padding: 0.5pt 4.5pt 0.8pt;
@@ -469,14 +473,14 @@ p.prose strong,
   top: 2.4mm;
   width: 23mm;
   font: 7.2pt/1.45 var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--accent);
 }
 .pq-rail a {
   display: block;
   margin-top: 0.5mm;
   font: 6.9pt Bahnschrift, var(--sans);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
   border-bottom: 0.5pt dotted var(--muted);
   width: fit-content;
@@ -501,7 +505,7 @@ p.prose strong,
   top: 2.1mm;
   width: 22mm;
   font: 7.4pt var(--sans);
-  font-weight: 750;
+  font-weight: 700;
   color: var(--muted);
 }
 
@@ -521,7 +525,7 @@ p.prose strong,
   border-top: 1.2pt solid var(--brand);
   padding-top: 1mm;
   font: 7.2pt/1.38 var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand);
 }
 .board-plate img {
@@ -558,20 +562,20 @@ p.prose strong,
   top: 3.6mm;
   width: 22mm;
   font: 7.2pt/1.4 var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.05em;
 }
 .archive-rail .ar-no {
   display: block;
   font: 9.2pt Bahnschrift, sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--accent);
   margin-bottom: 0.5mm;
 }
 .archive-card h4 {
   font: 9.2pt/1.4 var(--sans);
-  font-weight: 820;
+  font-weight: 700;
   color: var(--brand);
   margin-bottom: 2mm;
   display: flex;
@@ -580,7 +584,7 @@ p.prose strong,
 }
 .archive-card h4 .tag {
   font-size: 7.3pt;
-  font-weight: 750;
+  font-weight: 700;
   color: var(--brand-mid);
   background: #DCE8DE;
   padding: 0.8pt 4.5pt;
@@ -595,7 +599,7 @@ p.prose strong,
   margin-bottom: 1.8mm;
 }
 .archive-card p.note-body:last-child { margin-bottom: 0; }
-.archive-card p.note-body strong { color: var(--brand); font-weight: 760; }
+.archive-card p.note-body strong { color: var(--brand); font-weight: 700; }
 .archive-card .note-ref {
   font: 7.7pt/1.5 var(--sans);
   color: var(--muted);
@@ -621,10 +625,10 @@ p.prose strong,
   justify-content: space-between;
   align-items: baseline;
   font: 7.8pt var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
 }
-.fig-c3b-bar span:last-child { font-size: 6.8pt; opacity: 0.8; font-weight: 500; }
+.fig-c3b-bar span:last-child { font-size: 6.8pt; opacity: 0.8; font-weight: 400; }
 .fig-c3b svg { display: block; width: 100%; height: auto; }
 .fig-c3b figcaption {
   padding: 1.5mm 3.2mm 1.7mm;
@@ -645,10 +649,10 @@ p.prose strong,
   justify-content: space-between;
   align-items: baseline;
   font: 8.2pt var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
 }
-.app-bar span:last-child { font-size: 7pt; opacity: 0.8; font-weight: 500; }
+.app-bar span:last-child { font-size: 7pt; opacity: 0.8; font-weight: 400; }
 table.idx-table {
   width: 100%;
   border-collapse: collapse;
@@ -662,7 +666,7 @@ table.idx-table th {
   text-align: left;
   background: #EEF3EE;
   color: var(--brand);
-  font-weight: 800;
+  font-weight: 700;
   padding: 1.8mm 2.8mm;
   border-bottom: 0.8pt solid var(--brand);
 }
@@ -683,7 +687,7 @@ td.idx-ref a { border-bottom: 0.5pt dotted var(--accent); }
 }
 .colophon h3 {
   font: 8.4pt var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand);
   letter-spacing: 0.08em;
   margin-bottom: 1.6mm;

@@ -1,0 +1,10 @@
+faster-whisper
+imageio-ffmpeg
+numpy
+requests
+playwright
+pypdf
+pymupdf
+pillow
+fonttools
+markdown-it-py

@@ -9,6 +9,7 @@ __pycache__/
 /frames/
 /audio-cpp/
 /models/
+resources/fonts/*.ttf
 transcript_*.txt
 *.m4s
 *.mp4

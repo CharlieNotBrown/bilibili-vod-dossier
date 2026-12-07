@@ -25,16 +25,22 @@ archive dossiers for non-specialist readers, and zero-void adaptive print layout
 
 ## Prerequisites & Local Environment Assumptions
 
-- The supplied scripts and print templates target Windows with Python 3.12.
-  See the [setup guide](./README.md) for the Python packages, Chrome or Edge,
-  print fonts, and how to arrange the optional Qwen runtime.
-- Use faster-whisper for a full episode. Prefer NVIDIA CUDA when available, or
-  add `--device cpu` for CPU transcription. Selective Qwen retranscription uses
-  a separately installed Windows audio.cpp CUDA runtime passed with `--runtime`.
-  If it is unavailable, verify difficult passages by listening and mark any
-  unresolved terms in the manuscript.
-- Work in a dedicated output directory for the current issue. Use the active
-  agent's file, image, and search tools.
+- The supplied scripts and print templates target Windows with Python 3.12+.
+  Install the packages with `pip install -r requirements.txt`
+  and see the [setup guide](./README.md) for browser, font, and Qwen setup.
+- Use `faster-whisper` for full-episode transcription (prefer NVIDIA CUDA with
+  `nvidia-cublas-cu12` + `nvidia-cudnn-cu12`, or pass `--device cpu`).
+- Selective local retranscription uses a separately installed `audio.cpp` CUDA
+  runtime passed via `--runtime` (with Qwen3-ASR-1.7B and Qwen3-ForcedAligner-0.6B).
+  If unavailable, verify unclear passages by listening and mark unresolved terms.
+- Local Chrome or Edge (or Playwright's bundled Chromium fallback) plus static
+  font instances in `resources/fonts/` (automatically generated from local
+  `NotoSansSC-VF.ttf`, `NotoSerifSC-VF.ttf`, and `bahnschrift.ttf` via
+  [build_static_fonts.py](./scripts/build_static_fonts.py) on first PDF render
+  so Chromium embeds compact Type0 subsets instead of bloated Type3 glyph paths),
+  alongside `simfang.ttf` and `georgia.ttf`.
+- Work in a dedicated output directory for the current issue using the active
+  agent's file, image, and web search tools.
 
 ## Workflow Steps
 
@@ -46,18 +52,26 @@ archive dossiers for non-specialist readers, and zero-void adaptive print layout
   duration, `pages`, and subtitle availability.
 - If the user provides an uncut external mirror (e.g., GitHub Release MP4), treat
   the uncut file as the canonical source without adding intrusive `[补录]` labels.
-- **Select Narrative Mode by Source Genre**:
+- **Select Narrative Mode by Source Genre (Hard Branching Rule)**:
+  - **Hard Gate on Multi-Caller / Danmaku Livestreams**: Whenever the video
+    consists primarily of multi-caller Q&A (`连麦`) or spontaneous danmaku
+    responses rather than a structured single-speaker lecture, **do NOT default to
+    Mode A**. Before drafting the full manuscript, confirm with the user to use
+    **Mode B** and agree on the denoising threshold (which low-density chatter to
+    drop).
   - **Mode A — First-Person Lecture Edition (`第一人称讲堂体 / 木心文学回忆录体`)**
     *(Default for university courses, lectures, seminars, and structured monologues)*:
     Preserve the speaker's warm, conversational classroom voice (`“我” / “你们” /
     “大家”`, rhetorical questions, syllabus intros, real sign-off) while the editor
     adds concise chapter lead-ins, chalkboard cues, pull-quotes, and beginner-friendly
-    **思想史脉络 / 时代背景 / 概念考辨** archive strips.
-  - **Mode B — Thematic Magazine Essays (`书面杂志体`)**
-    *(Best for chaotic multi-caller livestreams / 连麦直播)*:
-    Synthesize rambling multi-speaker discussions into 3–5 thematic third-person
-    essays with strict Caller vs Host attribution, complete authentic direct quotes,
-    and neutral marginalia.
+    **思想史脉络 / 时代背景 / 概念考辨** archive strips. Never compress away
+    the speaker's logical steps in Mode A.
+  - **Mode B — Thematic Magazine Essays (`书面杂志专栏体`)**
+    *(Mandatory default for multi-caller livestreams / 连麦直播 & sprawling chats)*:
+    Discard chronological turn-by-turn `**连麦者** / **主讲人**` transcripts.
+    Reorganize scattered, cross-timestamp discussions into 5–7 self-contained
+    third-person thematic essays with high-density direct quotes, clickable
+    timestamps, and neutral attribution.
 
 ### 2. Local GPU Transcription & Chalkboard/Slide Frame Extraction
 
@@ -81,7 +95,7 @@ archive dossiers for non-specialist readers, and zero-void adaptive print layout
      --out-dir "<work_dir>" `
      --interval 20
    ```
-    Inspect the sampled frames (`<work_dir>\frames\`) in an image viewer (or crop
+   Inspect the sampled frames (`<work_dir>\frames\`) in an image viewer (or crop
    blackboard regions with PIL/Pillow for zoom inspection) to reconstruct exact
    handwriting, circles, brackets, arrows, erasures, and evolution timestamps.
 
@@ -89,7 +103,8 @@ archive dossiers for non-specialist readers, and zero-void adaptive print layout
 
 - **100% Uncut Read**: Split `transcript_<BVID>_p<N>_merged.txt` into chunks of
   **<= 35,000 UTF-8 bytes** and read every line from start to finish.
-  Never skim or compress away the speaker's logical steps.
+  Preserve the full reasoning chain in Mode A. In Mode B, use the complete
+  read to identify threads and verify quotes before thematic editing.
 - **Audio-First Verification (`原声优先，警惕字幕与脑补`)**:
   - Treat burned-in subtitles as hints. Compare uncertain wording with the
     speaker's audio, later explanations, and any matching visual material.
@@ -187,9 +202,21 @@ user confirmation**:
      editor illustrations into the speaker's first-person mouth)*;
   5. Anchor placeholders for generated chalkboard plates and inline SVG mechanism
      diagrams, plus Concept Index and Colophon.
-- **Mode B Deliverable (`书面杂志体`，多方连麦适用)**:
-  Deliver `<BVID>_杂志正文审校稿.md` (third-person thematic essays + authentic
-  quotes + neutral marginalia) alongside `<BVID>_讲演实录整编稿.md`.
+- **Mode B Deliverable (`书面杂志专栏体`，多方连麦适用)**:
+  Deliver `<BVID>_杂志专栏定稿.md` (standalone third-person magazine essays +
+  authentic direct quotes + clickable timestamps + neutral marginalia/archive cards):
+  1. **No Turn-by-Turn Script Dumping**: Never emit `**连麦者**（时间）… /
+     **主讲人**（时间）…` chronological dialogue logs; weave questions and
+     responses into cohesive editorial prose.
+  2. **Cross-Timestamp Synthesis**: Actively pull related threads from different
+     parts of the broadcast into the same thematic essay rather than following raw
+     recording order.
+  3. **Aggressive Denoising (Isolated from Mode A)**: Cut low-information chatter
+     (mic checks, dead air, trivial small talk, off-topic personal banter) cleanly
+     instead of forcing every minute into the issue.
+  4. **Strict Attribution for Unverified Claims**: Frame live allegations about
+     third parties or closed meetings with explicit attribution (`“按其在直播中的单方面表述……”`)
+     and document the verification boundary in an archive note.
 - **Anti-Sublimation Closing**: End neutrally on the speaker's actual final words
   (course logistics, next-lecture transition, sign-off). Never invent heroic or
   cosmic closing rhetoric.
@@ -224,12 +251,18 @@ Once Gate 2 is approved:
      forced empty half-pages or jarring solid-color slabs.
    - **Zero Meta-Discourse Leakage**: Keep all internal craft/layout/color/font
      terms completely out of visible text.
-2. **Two-Pass Render & Automatic TOC / Index Page Sync**:
+2. **Two-Pass Render, Image Optimization & Automatic TOC / Index Page Sync**:
+   - Use the template's discrete static weights (`400`, `700`, and `800` for SerifSC)
+     so Chromium can embed compact Type0 subsets for these fonts.
+   - Before printing, `render_magazine_pdf.py` tries converting large opaque
+     local raster images (`>= 350 KB`) to progressive JPEG (`quality=88`,
+     max edge `2400px`) in a temporary render copy. It uses the JPEG when smaller.
+     Source images are preserved. Use `--no-optimize-images` to skip conversion.
    - Pass 1: Render via [render_magazine_pdf.py](./scripts/render_magazine_pdf.py)
      with `--strict-audit`.
    - Extract real printed page numbers using `pypdf` with
-     `unicodedata.normalize("NFKC", text)` (critical because `NotoSansSC-VF.ttf`
-     emits Kangxi radical codepoints).
+     `unicodedata.normalize("NFKC", text)` to normalize compatibility characters
+     such as Kangxi radicals before matching text.
    - Pass 2: Inject the exact detected page numbers into Page 2 TOC and closing
      Concept Index, then re-run `render_magazine_pdf.py --strict-audit`:
      ```powershell
